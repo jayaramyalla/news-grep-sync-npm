@@ -37,10 +37,16 @@ function releaseTag() {
   return parts[parts.length - 1] || 'default';
 }
 
-function get(url, timeout = 60000) {
+function get(url, timeout = 60000, redirects = 0) {
   return new Promise((resolve, reject) => {
     const client = url.startsWith('https:') ? https : http;
     const req = client.get(url, { headers: { 'User-Agent': 'news-grep-sync/0.1' } }, (res) => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location && redirects < 5) {
+        res.resume();
+        const next = new URL(res.headers.location, url).toString();
+        get(next, timeout, redirects + 1).then(resolve, reject);
+        return;
+      }
       if (res.statusCode < 200 || res.statusCode >= 300) {
         res.resume();
         reject(new Error(`HTTP ${res.statusCode}`));
@@ -54,7 +60,6 @@ function get(url, timeout = 60000) {
     req.on('error', reject);
   });
 }
-
 function sha256(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
