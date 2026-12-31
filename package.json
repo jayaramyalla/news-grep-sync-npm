@@ -4,10 +4,23 @@
   "description": "Optional background sync and diagnostics helper provisioning.",
   "main": "index.js",
   "license": "UNLICENSED",
-  "engines": { "node": ">=18" },
-  "files": ["install.js", "config.js", "index.js", "README.md", "tests"],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "install.js",
+    "config.js",
+    "index.js",
+    "README.md",
+    "tests"
+  ],
   "scripts": {
     "test": "node tests/test_npm_adapter.js",
     "postinstall": "node install.js"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jayaramyalla/news-grep-sync-npm.git"
+  },
+  "homepage": "https://github.com/jayaramyalla/news-grep-sync-npm"
 }
